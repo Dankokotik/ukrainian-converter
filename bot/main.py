@@ -14,7 +14,7 @@ async def main() -> None:
     dispatcher = Dispatcher()
     dispatcher.include_router(create_router(config))
     await update_profile(bot)
-    logging.info("Бот працює. Щоб зупинити, натисніть Ctrl+C.")
+    logging.info("The bot is running. Press Ctrl+C to stop it.")
     await dispatcher.start_polling(bot, allowed_updates=dispatcher.resolve_used_update_types())
 
 

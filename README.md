@@ -4,24 +4,28 @@
 
 # Ukrainian Converter
 
-Telegram-бот, який за посиланням повертає відео або фото, готове до збереження.
+A Telegram bot that turns a link into a video or photo you can save.
 
 [![Telegram](https://img.shields.io/badge/Telegram-@ukrainian__convertor__bot-7A4DFF?logo=telegram&logoColor=white)](https://t.me/ukrainian_convertor_bot)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3B2A7A?logo=python&logoColor=white)
 ![aiogram 3](https://img.shields.io/badge/aiogram-3-3B2A7A)
 ![yt-dlp](https://img.shields.io/badge/yt--dlp-FF6B57)
 
+**English** · [Українська](README.uk.md)
+
 </div>
 
-## Що вміє
+The bot talks to people in Ukrainian. All of its messages are in [`bot/texts.py`](bot/texts.py).
 
-- Сам впізнає сайт за посиланням, зокрема короткі посилання з телефону.
-- Дає обрати якість і надсилає MP4 до 50 МБ.
-- У TikTok і Pinterest сам визначає, відео це чи фото. Кілька фото надсилає альбомом.
-- Додає до допису опис, автора й теги.
-- Обмежує кількість запитів на людину, щоб сервера вистачало всім.
+## Features
 
-| Сайт | Відео | Фото |
+- Recognises the site from the link, including the short links that phones share.
+- Lets you choose the quality and sends an MP4 of up to 50 MB.
+- Detects whether a TikTok or Pinterest post is a video or photos. Several photos arrive as an album.
+- Adds the post's description, author and tags.
+- Limits requests per person, so the server has room for everyone.
+
+| Site | Video | Photo |
 | --- | :---: | :---: |
 | TikTok | ✅ | ✅ |
 | Pinterest | ✅ | ✅ |
@@ -31,75 +35,75 @@ Telegram-бот, який за посиланням повертає відео 
 | Reddit | ✅ | |
 | Snapchat Spotlight | ✅ | |
 
-Допис має бути відкритим для всіх. Сайти часом обмежують доступ із хмарних серверів, тому окремі посилання можуть не спрацювати. YouTube не підтримується саме з цієї причини.
+The post must be public. Sites sometimes restrict access from cloud servers, so some links may not work. This is also why YouTube is not supported.
 
-## Як це працює
+## How it works
 
 ```mermaid
 flowchart LR
-    A["Посилання"] --> B{"Що в дописі?"}
-    B -->|відео| C["Вибір якості"]
-    C --> D["yt-dlp і ffmpeg"]
-    B -->|фото| E["gallery-dl"]
+    A["Link"] --> B{"What is in the post?"}
+    B -->|video| C["Choose quality"]
+    C --> D["yt-dlp and ffmpeg"]
+    B -->|photos| E["gallery-dl"]
     D --> F["Telegram"]
     E --> F
 ```
 
-## Запуск на комп'ютері
+## Run it on your computer
 
-1. У Telegram відкрийте [@BotFather](https://t.me/BotFather), надішліть `/newbot`, задайте ім'я `Ukrainian Converter` і вільний username, що закінчується на `bot`. Скопіюйте токен. Нікому його не показуйте.
-2. Встановіть програми:
-   - **Windows:** відкрийте PowerShell і виконайте `winget install Python.Python.3.12` та `winget install Gyan.FFmpeg`.
-   - **Mac:** з [Homebrew](https://brew.sh) виконайте `brew install python ffmpeg`.
-   - **Ubuntu 24.04 і новіші:** `sudo apt install python3 python3-venv ffmpeg`.
-3. Запустіть бота:
-   - **Windows:** двічі клацніть `start.bat`. Відкриється файл `.env`: впишіть токен після `BOT_TOKEN=`, збережіть і закрийте Блокнот.
-   - **Mac або Linux:** виконайте `sh start.sh`, впишіть токен у файл `.env` і виконайте команду ще раз.
-4. Коли побачите «Бот працює», надішліть йому посилання.
+1. In Telegram, open [@BotFather](https://t.me/BotFather), send `/newbot`, then choose a name and a free username that ends in `bot`. Copy the token and never show it to anyone.
+2. Install the required programs:
+   - **Windows:** open PowerShell and run `winget install Python.Python.3.12` and `winget install Gyan.FFmpeg`.
+   - **Mac:** with [Homebrew](https://brew.sh), run `brew install python ffmpeg`.
+   - **Ubuntu 24.04 or newer:** `sudo apt install python3 python3-venv ffmpeg`.
+3. Start the bot:
+   - **Windows:** double-click `start.bat`. The `.env` file opens: paste the token after `BOT_TOKEN=`, save and close Notepad.
+   - **Mac or Linux:** run `sh start.sh`, paste the token into the `.env` file and run the command again.
+4. When you see "The bot is running", send it a link.
 
-Бот відповідає, поки це вікно відкрите, а комп'ютер увімкнений і не спить. Запускайте лише одну копію бота.
+The bot answers while this window is open and the computer is awake. Run only one copy of the bot at a time.
 
-## Якщо щось не працює
+## Troubleshooting
 
-Спершу перезапустіть бота: під час запуску він оновлює yt-dlp і gallery-dl, а це найчастіше й допомагає після змін на сайтах. Причину помилки видно у вікні бота.
+Restart the bot first. It updates yt-dlp and gallery-dl on every start, which is the most common fix after a site changes. The cause of an error is shown in the bot's window.
 
-## Налаштування
+## Settings
 
-У файлі `.env`: `DAILY_LIMIT` обмежує кількість відео на день для однієї людини, `MAX_PARALLEL` задає, скільки відео обробляється одночасно.
+In the `.env` file, `DAILY_LIMIT` sets how many downloads one person gets per day, and `MAX_PARALLEL` sets how many are processed at the same time.
 
-## Запуск на сервері (Ubuntu 24.04)
+## Run it on a server (Ubuntu 24.04)
 
-Скопіюйте архів на сервер, розпакуйте й виконайте `sudo sh ukrainian-converter/install-server.sh`. Скрипт запитає токен і запустить бота. Після перезавантаження сервера бот стартує сам. Щоб оновити бота, скопіюйте новий архів і виконайте ту саму команду.
+Copy the project folder to the server and run `sudo sh ukrainian-converter/install-server.sh`. The script asks for the token and starts the bot, which also starts again after a reboot. To update the bot, copy the new version and run the same command.
 
-- Журнал: `sudo journalctl -u ukrainian-converter -n 50`
-- Зупинити: `sudo systemctl stop ukrainian-converter`
-- Змінити токен: `sudo nano /opt/ukrainian-converter/.env`, потім `sudo systemctl restart ukrainian-converter`
+- Logs: `sudo journalctl -u ukrainian-converter -n 50`
+- Stop: `sudo systemctl stop ukrainian-converter`
+- Change the token: `sudo nano /opt/ukrainian-converter/.env`, then `sudo systemctl restart ukrainian-converter`
 
-Коли бот працює на сервері, не запускайте його одночасно на комп'ютері.
+While the bot runs on a server, do not run it on your computer too.
 
-## Структура проєкту
+## Project structure
 
 ```
 bot/
-  handlers.py     меню, кнопки й надсилання
-  downloader.py   відео: якість і завантаження
-  photos.py       фото з TikTok і Pinterest
-  links.py        підтримувані сайти
-  captions.py     підпис під відео чи фото
-  texts.py        усі тексти бота
-  limits.py       ліміти на людину
-  profile.py      аватар і опис бота
-tests/            автоматичні тести
-install-server.sh встановлення й оновлення на сервері
+  handlers.py     menu, buttons and sending
+  downloader.py   videos: quality and download
+  photos.py       photos from TikTok and Pinterest
+  links.py        supported sites
+  captions.py     caption under a video or photo
+  texts.py        everything the bot says
+  limits.py       limits per person
+  profile.py      the bot's avatar and description
+tests/            automated tests
+install-server.sh installs and updates the bot on a server
 ```
 
-## Тести
+## Tests
 
 ```
 pip install -r requirements-dev.txt
 pytest
 ```
 
-## Відповідальність
+## Responsible use
 
-Завантажуйте лише своє або те, на що маєте дозвіл автора.
+Download only your own content or content you have permission to use.

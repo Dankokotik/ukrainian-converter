@@ -16,7 +16,7 @@ def load_config() -> Config:
     load_dotenv()
     token = os.getenv("BOT_TOKEN", "").strip()
     if not token:
-        raise SystemExit("Не знайдено BOT_TOKEN. Впишіть токен від @BotFather у файл .env.")
+        raise SystemExit("BOT_TOKEN is not set. Paste the token from @BotFather into the .env file.")
     return Config(
         token=token,
         max_parallel=int(os.getenv("MAX_PARALLEL", "2")),
